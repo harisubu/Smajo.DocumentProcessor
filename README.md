@@ -1,28 +1,42 @@
-# Smajo.Epicor.POProcessor
+# Smajo Document Processor
 
-Internal Purchase Order Document Intelligence Engine for Epicor ERP integration.
+Purchase order document intelligence engine for Epicor ERP integration. The solution is `Smajo.Epicor.POProcessor`.
 
-**Current phase: Phase 6f.** Deterministic, rules-based purchase-order extraction with word-level evidence:
-* **Header** (Phase 5): PO number, dates, parties, addresses, terms, currency, totals (bare header amounts inherit the
-  resolved document currency) and the document type (from a printed "Purchase Order" title); see
-  [docs/PurchaseOrderModel.md](docs/PurchaseOrderModel.md) §9.
-* **Line items** (Phase 6a–6c): table detection and row segmentation (repeated headers, wrapped lines, release
-  sub-tables, page breaks, totals), then line number, item code, revision, description, quantity, unit, unit price,
-  pricing quantity, line amount and supplier item code, with row provenance (`lineItemRows`); Phase 6d adds printed
-  discounts, taxes, delivery dates (date column, a single dated release, or identical release dates) and line
-  currencies; Phase 6e hardens OCR input (grid glyphs, dropped line/release numbers) and multi-page tables (release
-  schedules and pages without a repeated header); see §10–11.
-* **Consistency validation** (Phase 6f): line amount, discount, tax and subtotal arithmetic, reported in `validation`
-  without changing any extracted value (OCR misreads are flagged, never corrected). Unlabelled amounts are compared
-  as one document-local currency; a mismatch makes the status `RequiresReview`; see §12.
+## Features
 
-Document processing capabilities (Phases 1–3):
-* The service extracts the text layer from PDFs with PdfPig.
-* It classifies each page as text-based, image-based, mixed, empty or unknown.
-* Image-based and mixed pages are rendered locally with PDFium and recognised with a local Tesseract engine. OCR
+### Document processing
+
+* Extracts the text layer from PDFs with PdfPig.
+* Classifies each page as text-based, image-based, mixed, empty or unknown.
+* Renders image-based and mixed pages locally with PDFium and recognises them with a local Tesseract engine. OCR
   words are merged with the PDF text, without duplicates.
 * Every word carries its origin (`PdfText` or `OCR`), its original coordinates, normalised coordinates (top-left
   origin, 0–1, identical for both origins) and, for OCR words, the engine confidence.
+
+### Purchase order extraction
+
+Deterministic, rules-based extraction with word-level evidence:
+
+* **Header:** PO number, dates, parties, addresses, terms, currency, totals (bare header amounts inherit the resolved
+  document currency) and the document type (from a printed "Purchase Order" title); see
+  [docs/PurchaseOrderModel.md](docs/PurchaseOrderModel.md) §9.
+* **Line items:** table detection and row segmentation (repeated headers, wrapped lines, release sub-tables, page
+  breaks, totals), then line number, item code, revision, description, quantity, unit, unit price, pricing quantity,
+  line amount and supplier item code, with row provenance (`lineItemRows`). Printed discounts, taxes, delivery dates
+  and line currencies are also extracted. OCR input (grid glyphs, dropped line/release numbers) and multi-page tables
+  (release schedules and pages without a repeated header) are handled; see §10–11.
+* **Consistency validation:** line amount, discount, tax and subtotal arithmetic, reported in `validation` without
+  changing any extracted value (OCR misreads are flagged, never corrected). Unlabelled amounts are compared as one
+  document-local currency; a mismatch makes the status `RequiresReview`; see §12.
+
+### Review platform
+
+* User accounts with JWT authentication and roles (Administrator, Approver, Viewer).
+* Background Worker that processes uploaded documents from a PostgreSQL job queue.
+* Review, correction, approval and rejection workflow with optional four-eyes approval and a full audit trail.
+* Customer master data, identification mappings and a dashboard.
+* Customer rules that can auto-approve or auto-reject documents, with a Shadow mode for safe rollout.
+* Sales Order integration outbox with retries (Epicor connectivity not yet included).
 
 All processing runs in-process on internal infrastructure. No cloud, external OCR or AI services are used, and
 nothing is downloaded at runtime.
@@ -36,7 +50,7 @@ See [docs/Architecture.md](docs/Architecture.md), [docs/TechnicalDecisions.md](d
 |---|---|
 | .NET SDK | **10.0.x** (10.0.404 or later recommended). `global.json` uses `rollForward: latestFeature`, so SDK 11 is not used; without an SDK 10 the build fails with "A compatible .NET SDK was not found" |
 | .NET runtime | 10.0.x (ASP.NET Core 10 runtime for the API) |
-| PostgreSQL | 15 or later. Optional for Phase 1; only needed for migrations or database tests |
+| PostgreSQL | 15 or later. Required by the API and Worker; optional for running the unit tests |
 | OS | Windows (primary target). Linux and macOS are supported for development; OCR has been verified on Windows x64 only |
 | Visual C++ 2015–2022 Redistributable (x64) | Required by the Tesseract native libraries; see docs/Deployment.md |
 
@@ -129,14 +143,14 @@ Without the variable, the OCR tests are reported as **skipped** with that reason
 ### Local-only document tests
 
 Committed real-layout fixtures are sanitized replicas (see `tools/FixtureSanitizer/README.md`). Regression tests on the
-unredacted originals run only when `POPROCESSOR_LOCAL_FIXTURES` points to a local folder containing them (for example
-`Purchase Order_380216.pdf` and `POForm1.pdf`); otherwise they are reported as **skipped** with that reason. The
-folder must be **outside the repository working tree**. With the sanitizer profiles available, the fixture-protection
-test also checks that none of their original values appears anywhere in the repository:
+unredacted originals run only when `POPROCESSOR_LOCAL_FIXTURES` points to a local folder containing them; otherwise
+they are reported as **skipped** with that reason. The folder must be **outside the repository working tree**. With
+the sanitizer profiles available, the fixture-protection test also checks that none of their original values appears
+anywhere in the repository:
 
 ```powershell
-$env:POPROCESSOR_LOCAL_FIXTURES   = 'C:\POSamples'
-$env:POPROCESSOR_FIXTURE_PROFILES = 'C:\POSamples\FixtureProfiles'
+$env:POPROCESSOR_LOCAL_FIXTURES   = 'D:\LocalFixtures'
+$env:POPROCESSOR_FIXTURE_PROFILES = 'D:\LocalFixtures\FixtureProfiles'
 ```
 
 ## Run the API locally
@@ -151,7 +165,7 @@ dotnet run --project src/Smajo.Epicor.POProcessor.API --launch-profile http
 * OpenAPI document: <http://localhost:5080/openapi/v1.json>
 * Health: <http://localhost:5080/health>
 
-### Sign in (Phase 1C)
+### Sign in
 
 Every endpoint except `/health` and the OpenAPI document requires a bearer token. Accounts live in PostgreSQL, so
 the database must be configured and migrated first (see "Database configuration"). Create the first Administrator
@@ -185,9 +199,9 @@ curl.exe -X POST http://localhost:5080/api/documents/extract-text `
 dotnet run --project src/Smajo.Epicor.POProcessor.Worker
 ```
 
-Since Phase 1D the Worker processes uploaded documents (`POST /api/documents`) from the PostgreSQL job queue: OCR,
-purchase-order extraction and persistence. It needs the **same** database and the **same** document store as the API,
-and validates the OCR configuration at startup like the API:
+The Worker processes uploaded documents (`POST /api/documents`) from the PostgreSQL job queue: OCR, purchase-order
+extraction and persistence. It needs the **same** database and the **same** document store as the API, and validates
+the OCR configuration at startup like the API:
 
 ```powershell
 $env:ConnectionStrings__POProcessorDatabase = "Host=localhost;Port=5432;Database=smajo_po_processor;Username=...;Password=..."
@@ -203,55 +217,50 @@ Settings: `ProcessingQueue:*` (poll interval, lease, attempts, retry delay); det
 Windows-only (docs/Deployment.md §8); on Linux images only digital (text-layer) PDFs can be processed until Linux
 native libraries are packaged.
 
-Processed documents are read through the review endpoints (Phase 1E, every role): `GET /api/documents` (search,
-filters, sort, paging), `GET /api/documents/{id}` (detail with `allowedActions` and `ETag`), `…/file` (original PDF),
-`…/pages`, `…/text?page=n`, `…/extraction` (original extraction), `…/purchase-order` (current values with per-field
-state, confidence and evidence) and `…/fields/{fieldPath}/candidates`. Details: [docs/Architecture.md](docs/Architecture.md)
-§7.2a. The OpenAPI contract for the Angular repository is [docs/openapi/v1.json](docs/openapi/v1.json); after an API
-change regenerate it with
+## API overview
+
+**Review (every role):** `GET /api/documents` (search, filters, sort, paging), `GET /api/documents/{id}` (detail with
+`allowedActions` and `ETag`), `…/file` (original PDF), `…/pages`, `…/text?page=n`, `…/extraction` (original
+extraction), `…/purchase-order` (current values with per-field state, confidence and evidence) and
+`…/fields/{fieldPath}/candidates`. Details: [docs/Architecture.md](docs/Architecture.md) §7.2a. The OpenAPI contract
+for the Angular front end is [docs/openapi/v1.json](docs/openapi/v1.json); after an API change regenerate it with
 `$env:POPROCESSOR_UPDATE_OPENAPI = "1"; dotnet test --project tests/Smajo.Epicor.POProcessor.IntegrationTests --filter-class "*OpenApiDocumentTests"`.
 `Workflow:RequireFourEyesApproval` (default `true`) controls the four-eyes rule.
 
-Review commands (Phase 1F, Administrator or Approver) need the document's `ETag` in `If-Match`:
-`POST …/{id}/corrections`, `…/request-correction`, `…/approve`, `…/reject` and `PUT …/{id}/party` (manual customer
-assignment). Corrections apply to header and party fields only; line items are read-only. History: `GET …/{id}/corrections`, `…/history`, `…/audit` and `GET /api/audit-events`. Rules, error
-codes and the approved snapshot: [docs/Architecture.md](docs/Architecture.md) §7.2b.
+**Review commands (Administrator or Approver)** need the document's `ETag` in `If-Match`: `POST …/{id}/corrections`,
+`…/request-correction`, `…/approve`, `…/reject` and `PUT …/{id}/party` (manual customer assignment). Corrections apply
+to header and party fields only; line items are read-only. History: `GET …/{id}/corrections`, `…/history`, `…/audit`
+and `GET /api/audit-events`. Rules, error codes and the approved snapshot:
+[docs/Architecture.md](docs/Architecture.md) §7.2b.
 
-Customer master and dashboard (Phase 1G-1): `/api/customers` (list, detail, create, update, identification mappings;
-changes by Administrators) and `GET /api/dashboard/summary`, `GET /api/dashboard/trends?days=30`. Details:
+**Customer master and dashboard:** `/api/customers` (list, detail, create, update, identification mappings; changes by
+Administrators) and `GET /api/dashboard/summary`, `GET /api/dashboard/trends?days=30`. Details:
 [docs/Architecture.md](docs/Architecture.md) §7.2c.
 
-Customer rules (Phase 1G-2, Administrators): `/api/rules` (create, versions, Shadow/Active, `…/simulate`, evaluations).
-Rules auto-approve or auto-reject once right after processing, only for identified customers and behind guard
-rails; new rules start in Shadow mode. Details: [docs/Architecture.md](docs/Architecture.md) §7.2d.
+**Customer rules (Administrators):** `/api/rules` (create, versions, Shadow/Active, `…/simulate`, evaluations). Rules
+auto-approve or auto-reject once right after processing, only for identified customers and behind guard rails; new
+rules start in Shadow mode. Details: [docs/Architecture.md](docs/Architecture.md) §7.2d.
 
-Sales Order integration (Phase 1H, no Epicor connectivity yet): with `Integration:Enabled` set in the API **and** the
+**Sales Order integration** (no Epicor connectivity yet): with `Integration:Enabled` set in the API **and** the
 Worker, each approval queues an integration job that the Worker sends to the configured target (`NoOp` for now), with
 retries; monitor with `/api/integration/jobs` and `/api/documents/{id}/integration`, retry failed jobs with
 `POST /api/integration/jobs/{id}/retry` (Administrators). Details: [docs/Architecture.md](docs/Architecture.md) §7.2e.
 
 ## Database configuration
 
-**Development instance:** PostgreSQL 17 in the local Rancher Desktop K3s cluster, NodePort `localhost:30432`,
-application database `smajo_po_processor`, DB-gated test database `po_processor_test` (deployment, credentials and
-cleanup: [deployments/postgresql/README.md](deployments/postgresql/README.md)). `appsettings.Development.json` of the
-API and Worker points there without a password; set the full connection string once per project with user secrets:
+For local development, set the connection string once per project with user secrets
+(deployment notes for a local PostgreSQL instance: [deployments/postgresql/README.md](deployments/postgresql/README.md)):
 
 ```powershell
-$cs = "Host=localhost;Port=30432;Database=smajo_po_processor;Username=admin;Password=admin"
+$cs = "Host=localhost;Port=5432;Database=smajo_po_processor;Username=...;Password=..."
 dotnet user-secrets set "ConnectionStrings:POProcessorDatabase" $cs --project src/Smajo.Epicor.POProcessor.API
 dotnet user-secrets set "ConnectionStrings:POProcessorDatabase" $cs --project src/Smajo.Epicor.POProcessor.Worker
-$env:POPROCESSOR_TEST_POSTGRES = "Host=localhost;Port=30432;Database=po_processor_test;Username=admin;Password=admin"
 ```
 
-Credentials are never committed. Supply the connection string through one of these:
+Credentials are never committed. In production, supply the connection string as an environment variable:
 
 ```powershell
-# Environment variable (production)
 $env:ConnectionStrings__POProcessorDatabase = "Host=db;Port=5432;Database=smajo_po_processor;Username=...;Password=..."
-
-# User secrets (development)
-dotnet user-secrets set "ConnectionStrings:POProcessorDatabase" "Host=localhost;...;Password=..." --project src/Smajo.Epicor.POProcessor.API
 ```
 
 Migrations:
@@ -277,7 +286,6 @@ The design-time tooling reads `ConnectionStrings__POProcessorDatabase`.
 | `PageClassification:MinimumWordCount` / `MinimumCharacterCount` | 3 / 20 |
 | `PageClassification:MixedContentMinimumCharacterCount` | 100 |
 | `PageClassification:SignificantImageCoverageRatio` / `FullPageImageCoverageRatio` | 0.10 / 0.70 |
-
 | `PdfRendering:Dpi` / `PixelFormat` | 300 / `Gray8` |
 | `PdfRendering:MaxPixelsPerPage` / `MaxPixelsPerDocument` | 40,000,000 / 500,000,000 |
 | `Ocr:Enabled` / `PageContentTypes` | `true` / `["ImageBased","MixedContent"]` |
