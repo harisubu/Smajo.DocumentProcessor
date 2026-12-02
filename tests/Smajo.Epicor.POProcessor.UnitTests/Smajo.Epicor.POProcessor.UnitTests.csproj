@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Smajo.Epicor.POProcessor.UnitTests</AssemblyName>
+    <RootNamespace>Smajo.Epicor.POProcessor.UnitTests</RootNamespace>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Smajo.Epicor.POProcessor.Domain\Smajo.Epicor.POProcessor.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Smajo.Epicor.POProcessor.Application\Smajo.Epicor.POProcessor.Application.csproj" />
+    <ProjectReference Include="..\..\src\Smajo.Epicor.POProcessor.Infrastructure\Smajo.Epicor.POProcessor.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- PdfPig is referenced here only to generate synthetic test PDFs. -->
+    <PackageReference Include="PdfPig" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\TestPdfFactory.cs" Link="TestSupport\TestPdfFactory.cs" />
+    <Compile Include="..\Shared\RawPdfBuilder.cs" Link="TestSupport\RawPdfBuilder.cs" />
+    <Compile Include="..\Shared\SyntheticRaster.cs" Link="TestSupport\SyntheticRaster.cs" />
+    <Compile Include="..\Shared\OcrTestEnvironment.cs" Link="TestSupport\OcrTestEnvironment.cs" />
+    <Compile Include="..\Shared\SyntheticDocuments.cs" Link="TestSupport\SyntheticDocuments.cs" />
+    <Compile Include="..\Shared\LocalFixtures.cs" Link="TestSupport\LocalFixtures.cs" />
+    <Compile Include="..\Shared\SyntheticEpicorForms.cs" Link="TestSupport\SyntheticEpicorForms.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The committed (sanitized) PDF fixtures, shared with the integration tests, for table-structure tests. -->
+    <None Include="..\Smajo.Epicor.POProcessor.IntegrationTests\Fixtures\*.pdf" Link="Fixtures\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

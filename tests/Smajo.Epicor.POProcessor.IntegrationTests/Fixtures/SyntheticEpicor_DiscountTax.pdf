@@ -1,0 +1,148 @@
+%PDF-1.7
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 6293 >>
+stream
+BT /F1 9 Tf 0 Tr 1 0 0 1 37 802 Tm (Example Buyer Ltd) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 37 791 Tm (1 Sample Street) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 37 780 Tm (10115 Sample City) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 37 769 Tm (Germany) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 37 727 Tm (PO Number: 900101) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 243 727 Tm (Purchase Order) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 487 727 Tm (Page: 1 of 1) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 35 702 Tm (Vendor:) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 293 702 Tm (Ship To:) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 57 687 Tm (Example Supplier GmbH) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 303 687 Tm (Example Buyer Ltd) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 235 642 Tm (Order Date:11/23/2026) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 20 602 Tm (Line) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 50 602 Tm (Part Number/Rev/Description) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 190 602 Tm (Order Qty) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 245 602 Tm (Unit Price) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 300 602 Tm (Disc %) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 345 602 Tm (Discount) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 396 602 Tm (Tax %) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 439 602 Tm (Tax) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 472 602 Tm (Curr) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 508 602 Tm (Ext Price) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 30.672 584 Tm (1) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 50 584 Tm (HX-100) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 194.432 584 Tm (10.00EA) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 252.984 584 Tm (12.50/1) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 308.88 584 Tm (10%) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 356.104 584 Tm (12.50) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 402.664 584 Tm (20%) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 432.32 584 Tm (22.50) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 472 584 Tm (EUR) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 515.544 584 Tm (112.50) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 50 572 Tm (Hex bolt M8 x 40, zinc plated,) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 190 572 Tm (Each) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 50 562 Tm (DIN 933, box of 50) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 18 549 Tm (- Shipping Release Requirement -) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 184 534 Tm (Rel) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 228 534 Tm (Due Date) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 296 534 Tm (Quantity) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 402 534 Tm (Tax) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 192 519 Tm (1) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 226 519 Tm (11/20/2026) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 307 519 Tm (10.00EA) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 402 519 Tm (No) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 20 497 Tm (Line) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 50 497 Tm (Part Number/Rev/Description) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 190 497 Tm (Order Qty) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 245 497 Tm (Unit Price) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 300 497 Tm (Disc %) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 345 497 Tm (Discount) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 396 497 Tm (Tax %) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 439 497 Tm (Tax) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 472 497 Tm (Curr) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 508 497 Tm (Ext Price) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 30.672 479 Tm (2) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 50 479 Tm (WS-200) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 198.88 479 Tm (4.00EA) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 252.984 479 Tm (25.00/1) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 360.552 479 Tm (5.00) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 402.664 479 Tm (20%) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 432.32 479 Tm (19.00) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 472 479 Tm (EUR) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 519.992 479 Tm (95.00) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 50 467 Tm (Washer set, stainless) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 190 467 Tm (Each) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 18 454 Tm (- Shipping Release Requirement -) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 184 439 Tm (Rel) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 228 439 Tm (Due Date) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 296 439 Tm (Quantity) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 402 439 Tm (Tax) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 192 424 Tm (1) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 226 424 Tm (11/20/2026) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 307 424 Tm (2.00EA) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 402 424 Tm (No) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 192 411 Tm (2) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 226 411 Tm (12/18/2026) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 307 411 Tm (2.00EA) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 402 411 Tm (No) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 20 389 Tm (Line) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 50 389 Tm (Part Number/Rev/Description) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 190 389 Tm (Order Qty) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 245 389 Tm (Unit Price) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 300 389 Tm (Disc %) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 345 389 Tm (Discount) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 396 389 Tm (Tax %) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 439 389 Tm (Tax) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 472 389 Tm (Curr) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 508 389 Tm (Ext Price) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 30.672 371 Tm (3) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 50 371 Tm (BR-300) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 198.88 371 Tm (2.00EA) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 248.536 371 Tm (150.00/1) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 402.664 371 Tm (10%) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 432.32 371 Tm (30.00) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 472 371 Tm (EUR) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 515.544 371 Tm (300.00) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 50 359 Tm (Mounting bracket, steel) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 190 359 Tm (Each) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 18 346 Tm (- Shipping Release Requirement -) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 184 331 Tm (Rel) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 228 331 Tm (Due Date) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 296 331 Tm (Quantity) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 402 331 Tm (Tax) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 192 316 Tm (1) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 226 316 Tm (12/15/2026) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 307 316 Tm (1.00EA) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 402 316 Tm (No) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 192 303 Tm (2) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 226 303 Tm (12/15/2026) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 307 303 Tm (1.00EA) Tj ET
+BT /F1 8 Tf 0 Tr 1 0 0 1 402 303 Tm (No) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 81 262 Tm (Buyer: Alex Example) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 364 262 Tm (Line\(s\) Subtotal: 507.50) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 336 248 Tm (Misc. Charge Subtotal: 0.00) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 378 234 Tm (Tax Subtotal: 71.50) Tj ET
+BT /F1 9 Tf 0 Tr 1 0 0 1 412 220 Tm (Total: 579.00 EUR) Tj ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> /XObject << >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000006557 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+6698
+%%EOF

@@ -1,0 +1,10 @@
+# Binary test documents and data: never convert line endings. The test PDFs are pure ASCII, so without this Git
+# treats them as text and core.autocrlf=true rewrites LF to CRLF on checkout, which breaks their cross-reference
+# offsets and their approved SHA-256 hashes (tests/FixtureAllowlist.json).
+*.pdf          binary
+*.traineddata  binary
+*.png          binary
+*.jpg          binary
+*.jpeg         binary
+*.tif          binary
+*.tiff         binary

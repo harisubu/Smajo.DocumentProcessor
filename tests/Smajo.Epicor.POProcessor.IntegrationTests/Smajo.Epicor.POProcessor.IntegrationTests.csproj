@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Smajo.Epicor.POProcessor.IntegrationTests</AssemblyName>
+    <RootNamespace>Smajo.Epicor.POProcessor.IntegrationTests</RootNamespace>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Smajo.Epicor.POProcessor.API\Smajo.Epicor.POProcessor.API.csproj" />
+    <ProjectReference Include="..\..\src\Smajo.Epicor.POProcessor.Infrastructure\Smajo.Epicor.POProcessor.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- PdfPig is referenced here only to generate synthetic test PDFs. -->
+    <PackageReference Include="PdfPig" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\TestPdfFactory.cs" Link="TestSupport\TestPdfFactory.cs" />
+    <Compile Include="..\Shared\RawPdfBuilder.cs" Link="TestSupport\RawPdfBuilder.cs" />
+    <Compile Include="..\Shared\SyntheticRaster.cs" Link="TestSupport\SyntheticRaster.cs" />
+    <Compile Include="..\Shared\OcrTestEnvironment.cs" Link="TestSupport\OcrTestEnvironment.cs" />
+    <Compile Include="..\Shared\SyntheticDocuments.cs" Link="TestSupport\SyntheticDocuments.cs" />
+    <Compile Include="..\Shared\LocalFixtures.cs" Link="TestSupport\LocalFixtures.cs" />
+    <Compile Include="..\Shared\SyntheticEpicorForms.cs" Link="TestSupport\SyntheticEpicorForms.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Sanitized replicas of Epicor purchase orders and synthetic Epicor-style PDFs (no customer documents). -->
+    <None Include="Fixtures\*.pdf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

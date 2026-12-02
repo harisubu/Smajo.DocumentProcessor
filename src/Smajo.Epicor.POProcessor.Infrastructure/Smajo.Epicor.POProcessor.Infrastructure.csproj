@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Smajo.Epicor.POProcessor.Infrastructure</AssemblyName>
+    <RootNamespace>Smajo.Epicor.POProcessor.Infrastructure</RootNamespace>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Native interop (PDFium, Tesseract) uses unmanaged function pointers. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Smajo.Epicor.POProcessor.Application\Smajo.Epicor.POProcessor.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PdfPig" />
+    <!-- Native pdfium.dll (runtimes/win-*/native). Non-V8, non-XFA build: no PDF JavaScript support. -->
+    <PackageReference Include="bblanchon.PDFium.Win32" />
+    <!--
+      Used only as the source of the native Tesseract 5.5 / Leptonica 1.85 binaries. The managed wrapper is excluded
+      (ExcludeAssets=all); Smajo.Epicor.POProcessor.Infrastructure calls the Tesseract C API directly so that
+      cancellation and per-page deadlines are supported. GeneratePathProperty exposes $(PkgTesseractOCR).
+    -->
+    <PackageReference Include="TesseractOCR" ExcludeAssets="all" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!--
+    Copy only the two Tesseract native libraries (not tesseract.exe) into x64\ and x86\ next to the application.
+    These items flow to every project that references Infrastructure (API, Worker, tests).
+  -->
+  <ItemGroup>
+    <None Include="$(PkgTesseractOCR)\x64\tesseract55.dll;$(PkgTesseractOCR)\x64\leptonica-1.85.0.dll" Link="x64\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(PkgTesseractOCR)\x86\tesseract55.dll;$(PkgTesseractOCR)\x86\leptonica-1.85.0.dll" Link="x86\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <!--
+    Licence texts and notices of the redistributed third-party components (see third-party-notices/THIRD-PARTY-NOTICES.md).
+    Copied to the output and publish folders of every application that references Infrastructure.
+  -->
+  <ItemGroup>
+    <None Include="..\..\third-party-notices\**\*" Link="third-party-notices\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Smajo.Epicor.POProcessor.UnitTests" />
+  </ItemGroup>
+
+</Project>

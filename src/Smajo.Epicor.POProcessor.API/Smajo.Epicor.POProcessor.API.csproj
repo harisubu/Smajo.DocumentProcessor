@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <AssemblyName>Smajo.Epicor.POProcessor.API</AssemblyName>
+    <RootNamespace>Smajo.Epicor.POProcessor.API</RootNamespace>
+    <TargetFramework>net10.0</TargetFramework>
+    <UserSecretsId>smajo-epicor-poprocessor-api</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Smajo.Epicor.POProcessor.Application\Smajo.Epicor.POProcessor.Application.csproj" />
+    <!-- Composition root only: Infrastructure types are referenced solely from Program.cs. -->
+    <ProjectReference Include="..\Smajo.Epicor.POProcessor.Infrastructure\Smajo.Epicor.POProcessor.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="tessdata\eng.traineddata">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

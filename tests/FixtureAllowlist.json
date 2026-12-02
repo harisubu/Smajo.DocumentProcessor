@@ -1,0 +1,40 @@
+{
+  "comment": "Approved test documents. Every PDF in the repository (detected by content, any extension) and every image under a 'Fixtures' directory must be listed here with its exact SHA-256, or FixtureProtectionTests fail. Only synthetic or properly sanitized documents may be listed; never a customer original. Changing a fixture changes its hash, so every change needs a reviewed update of this file. See tests/README.md, 'Fixture approval'.",
+  "fixtures": [
+    {
+      "path": "tests/Smajo.Epicor.POProcessor.IntegrationTests/Fixtures/PurchaseOrder_380215_Sanitized.pdf",
+      "sha256": "d3c9605e1d04a815094c1b747df2e2ef0a447cc78e7f26f2dcbca80b5eb73ba3",
+      "kind": "Sanitized",
+      "source": "tools/FixtureSanitizer with a local-only profile (outside Git)",
+      "approval": "Phase 6c decisions D1-D3: layout replica, party data irreversibly replaced, synthetic commercial values"
+    },
+    {
+      "path": "tests/Smajo.Epicor.POProcessor.IntegrationTests/Fixtures/PurchaseOrder_380216_Sanitized.pdf",
+      "sha256": "d1fbe21d7761cd584363ca8cd763579cafa81dc818d11635a095334ae958a82d",
+      "kind": "Sanitized",
+      "source": "tools/FixtureSanitizer with a local-only profile (outside Git)",
+      "approval": "Phase 6c decisions D1-D3: layout replica, party data irreversibly replaced, synthetic commercial values"
+    },
+    {
+      "path": "tests/Smajo.Epicor.POProcessor.IntegrationTests/Fixtures/POForm1_Sanitized.pdf",
+      "sha256": "b86326a7a32ee070098f94a83b30740ea9ea2b6d5abfe591495b35bc10ef837b",
+      "kind": "Sanitized",
+      "source": "tools/FixtureSanitizer with a local-only profile (outside Git)",
+      "approval": "Phase 6c decisions D1-D3: layout replica, party data irreversibly replaced, synthetic commercial values"
+    },
+    {
+      "path": "tests/Smajo.Epicor.POProcessor.IntegrationTests/Fixtures/SyntheticEpicor_DiscountTax.pdf",
+      "sha256": "bb78cb621152e7d42a16169343ab58121edf883a901655e70cb8d9afeb86bac0",
+      "kind": "Synthetic",
+      "source": "tests/Shared/SyntheticEpicorForms.cs (POPROCESSOR_REGENERATE_FIXTURES=1)",
+      "approval": "Phase 6e decision D3: synthetic Epicor-style form with discount, tax and currency columns"
+    },
+    {
+      "path": "tests/Smajo.Epicor.POProcessor.IntegrationTests/Fixtures/SyntheticEpicor_MultiPage.pdf",
+      "sha256": "e1ef044e0325f235496a5ee5642252d849a683dfe182534ff038fdeb2079ee8c",
+      "kind": "Synthetic",
+      "source": "tests/Shared/SyntheticEpicorForms.cs (POPROCESSOR_REGENERATE_FIXTURES=1)",
+      "approval": "Phase 6e: synthetic multi-page Epicor-style form"
+    }
+  ]
+}
